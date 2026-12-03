@@ -1,0 +1,25 @@
+# Serve the workbench through an existing Traefik (external "traefik" network,
+# websecure entrypoint, letsencrypt resolver) at https://${AOC_HOST}/, behind
+# basicauth. Enable it with, in .env:
+#   COMPOSE_FILE=compose.yaml:compose.traefik.yaml
+services:
+  app:
+    # only reachable through traefik (and its basicauth)
+    ports: !reset []
+    networks:
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aoc-2026.rule: Host(`${AOC_HOST:?set AOC_HOST in .env}`)
+      traefik.http.routers.aoc-2026.entrypoints: websecure
+      traefik.http.routers.aoc-2026.tls: "true"
+      traefik.http.routers.aoc-2026.tls.certresolver: letsencrypt
+      traefik.http.routers.aoc-2026.middlewares: aoc-2026-auth
+      traefik.http.services.aoc-2026.loadbalancer.server.port: "8080"
+      traefik.http.middlewares.aoc-2026-auth.basicauth.users: ${AOC_BASICAUTH:?set AOC_BASICAUTH in .env}
+      traefik.http.middlewares.aoc-2026-auth.basicauth.removeheader: "true"
+
+networks:
+  traefik:
+    external: true
+    name: traefik

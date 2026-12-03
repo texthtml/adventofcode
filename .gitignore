@@ -1,0 +1,9 @@
+.env
+.aoc-session
+node_modules/
+
+# AoC asks not to publish personal puzzle inputs
+days/*/inputs/input.txt
+
+# puzzle days: solutions, inputs, puzzle text, answers (kept local)
+days/

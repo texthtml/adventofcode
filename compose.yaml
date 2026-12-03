@@ -1,0 +1,40 @@
+# Advent of Code 2026 workbench (Prolog).
+#
+#   docker compose up -d --build      → http://127.0.0.1:8080/
+#
+# On its own this publishes the UI on 127.0.0.1:${AOC_PORT:-8080}, with no
+# authentication: it runs arbitrary code, so keep it bound to localhost.
+#
+# Behind traefik instead (hostname + basicauth, no published port), add
+# compose.traefik.yaml, e.g. in .env:
+#   COMPOSE_FILE=compose.yaml:compose.traefik.yaml
+# See .env.example for the variables.
+services:
+  app:
+    build: .
+    image: localhost/aoc-2026:latest
+    restart: unless-stopped
+    # Run as the host user so files written in days/ stay owned by you
+    # (AOC_UID / AOC_GID in .env, see `id -u` / `id -g`).
+    user: "${AOC_UID:-1000}:${AOC_GID:-1000}"
+    init: true
+    volumes:
+      - .:/aoc
+    environment:
+      HOME: /tmp
+      RUN_TIMEOUT_SECONDS: "60"
+      # Optional: otherwise set the session cookie from the UI (.aoc-session).
+      AOC_SESSION: ${AOC_SESSION:-}
+      AOC_USER_AGENT: ${AOC_USER_AGENT:-}
+      AOC_DEFAULT_LANG: ${AOC_DEFAULT_LANG:-}
+      AOC_DAYS: ${AOC_DAYS:-}
+      AOC_NOW: ${AOC_NOW:-}
+    ports:
+      - "${AOC_BIND:-127.0.0.1}:${AOC_PORT:-8080}:8080"
+    # Solutions are untrusted-ish code: keep them on a short leash.
+    mem_limit: 4g
+    pids_limit: 256
+    cap_drop:
+      - all
+    security_opt:
+      - no-new-privileges:true

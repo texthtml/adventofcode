@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AoC 2026 · Prolog</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <h1>🎄 AoC <span>2026</span></h1>
+    <nav id="days"></nav>
+    <button id="session-btn" type="button" title="adventofcode.com session cookie, used to fetch your puzzle input">🔑 AoC session</button>
+  </aside>
+
+  <main id="main">
+    <div id="empty" class="empty">
+      <p>Pick a day on the left.</p>
+    </div>
+
+    <section id="workspace" hidden>
+      <header id="day-header">
+        <h2 id="day-title"></h2>
+        <a id="aoc-link" target="_blank" rel="noopener">puzzle ↗</a>
+        <span id="save-state" class="muted"></span>
+      </header>
+
+      <div id="split">
+        <div id="editor-pane">
+          <div id="view-tabs" class="tabs">
+            <span id="solution-tabs"></span>
+            <select id="add-lang" title="add a solution in another language"></select>
+            <button type="button" data-view="puzzle">📜 puzzle <span id="puzzle-parts" class="muted"></span></button>
+          </div>
+          <div id="view-wrap">
+            <div id="editor"></div>
+            <div id="start-pane" hidden></div>
+            <div id="puzzle" hidden>
+              <div id="puzzle-body"></div>
+              <div id="puzzle-actions"></div>
+              <div id="puzzle-start"></div>
+            </div>
+          </div>
+        </div>
+        <div id="gutter" title="drag to resize"></div>
+        <div id="side-pane">
+          <div id="input-tabs" class="tabs"></div>
+
+          <div id="input-panel">
+            <textarea id="input-content" spellcheck="false" placeholder="paste the input here…"></textarea>
+            <div class="expected">
+              <label>part 1 expected <input id="exp1" type="text" placeholder="—"></label>
+              <label>part 2 expected <input id="exp2" type="text" placeholder="—"></label>
+            </div>
+            <div class="input-actions">
+              <span id="input-state" class="muted"></span>
+              <button id="fetch-input" type="button" title="download your puzzle input from adventofcode.com">⬇ fetch from AoC</button>
+              <button id="delete-input" class="danger" type="button">delete input</button>
+            </div>
+          </div>
+
+          <div id="run-bar">
+            <div class="run-row">
+              <span class="label">run on</span>
+              <span id="run-inputs"></span>
+              <span class="quick">
+                <button type="button" data-select="all">all</button>
+                <button type="button" data-select="expected" title="inputs with an expected value">with expected</button>
+                <button type="button" data-select="none">none</button>
+              </span>
+            </div>
+            <div class="run-row">
+              <span class="label">part</span>
+              <span id="run-part" class="seg">
+                <button type="button" data-part="part1">1</button>
+                <button type="button" data-part="part2">2</button>
+                <button type="button" data-part="both">both</button>
+              </span>
+              <button id="run" type="button" class="primary" title="Ctrl/Cmd+Enter">▶ Run</button>
+              <label class="timeout">timeout <input id="timeout" type="number" min="1" max="3600" value="60">s</label>
+            </div>
+          </div>
+
+          <div id="results"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="tpl-result">
+    <div class="result">
+      <div class="result-head">
+        <span class="badge"></span>
+        <strong class="what"></strong>
+        <code class="answer"></code>
+        <span class="vs muted"></span>
+        <span class="time muted"></span>
+        <button class="copy" type="button" title="copy answer">⧉</button>
+        <button class="submit" type="button" title="submit this answer to adventofcode.com" hidden>⇪ Submit</button>
+      </div>
+      <div class="submit-msg" hidden></div>
+      <details class="out"><summary>output</summary><pre class="stdout"></pre></details>
+      <details class="err"><summary>stderr</summary><pre class="stderr"></pre></details>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
